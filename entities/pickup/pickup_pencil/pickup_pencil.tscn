@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://s5nft0642ngq"]
+
+[ext_resource type="ArrayMesh" uid="uid://ndmsw747aq2k" path="res://entities/weapons/pencil/pencil_full.obj" id="1_dfuqo"]
+[ext_resource type="Script" uid="uid://c0750cvk0yvfp" path="res://common/simple_animations/floatable_object.gd" id="2_8xkko"]
+[ext_resource type="Script" uid="uid://bngf2020bw203" path="res://common/pickable/weapon_pickup_component.gd" id="3_rwm7b"]
+[ext_resource type="PackedScene" uid="uid://bd5q6yqjvqlrj" path="res://entities/weapons/pencil/pencil_weapon.tscn" id="4_daoyj"]
+[ext_resource type="Resource" uid="uid://cub7l1lvjfrki" path="res://entities/weapons/pencil/pencil_parameters.tres" id="5_qgekh"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8f2lr"]
+
+[node name="PickupPencil" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.165728, 0.153568, 0, -0.153568, 0.165728, 0, 0, 0, 0.225941, -0.047401, -0.012438, 0.0336375)
+mesh = ExtResource("1_dfuqo")
+
+[node name="FloatableObject" type="Node3D" parent="." node_paths=PackedStringArray("movable_object")]
+script = ExtResource("2_8xkko")
+float_amplitude_x = 0.0
+float_frequency_x = 0.0
+float_amplitude_y = 0.0
+float_frequency_y = 0.0
+movable_object = NodePath("../MeshInstance3D")
+metadata/_custom_type_script = "uid://c0750cvk0yvfp"
+
+[node name="PickupComponent" type="Area3D" parent="."]
+script = ExtResource("3_rwm7b")
+weapon_scene = ExtResource("4_daoyj")
+weapon_parameters = ExtResource("5_qgekh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupComponent"]
+shape = SubResource("SphereShape3D_8f2lr")

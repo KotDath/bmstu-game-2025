@@ -1,0 +1,31 @@
+[gd_scene load_steps=8 format=3 uid="uid://c6c782c1slxlc"]
+
+[ext_resource type="Script" uid="uid://u3kgl7httrlj" path="res://entities/pickup/jacket/jacket_pickup_component.gd" id="1_0juum"]
+[ext_resource type="Script" uid="uid://c0750cvk0yvfp" path="res://common/simple_animations/floatable_object.gd" id="2_dpwbw"]
+[ext_resource type="PackedScene" uid="uid://cvfm8yqojpq2t" path="res://entities/pickup/pickup_jacket/jacket_1.tscn" id="2_k3bhm"]
+[ext_resource type="PackedScene" uid="uid://j6dmn6smiavs" path="res://entities/pickup/pickup_jacket/jacket_2.tscn" id="3_7wki5"]
+[ext_resource type="PackedScene" uid="uid://dyu81bw2ac725" path="res://entities/pickup/pickup_jacket/jacket_3.tscn" id="4_755dg"]
+[ext_resource type="Script" uid="uid://dnhpt5o7laf04" path="res://common/pickable/pickable_component.gd" id="7_k3bhm"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8f2lr"]
+
+[node name="PickupJacket" type="Node3D"]
+script = ExtResource("1_0juum")
+mesh_variants = Array[PackedScene]([ExtResource("2_k3bhm"), ExtResource("3_7wki5"), ExtResource("4_755dg")])
+
+[node name="FloatableObject" type="Node3D" parent="." node_paths=PackedStringArray("movable_object")]
+script = ExtResource("2_dpwbw")
+float_amplitude_x = 0.0
+float_frequency_x = 0.0
+float_amplitude_y = 0.0
+float_frequency_y = 0.0
+movable_object = NodePath("../PivotPoint")
+metadata/_custom_type_script = "uid://c0750cvk0yvfp"
+
+[node name="PickableComponent" type="Area3D" parent="."]
+script = ExtResource("7_k3bhm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickableComponent"]
+shape = SubResource("SphereShape3D_8f2lr")
+
+[node name="PivotPoint" type="Node3D" parent="."]

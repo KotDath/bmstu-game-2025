@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://d0rohuvaw8ulw"]
+
+[ext_resource type="Script" uid="uid://bngf2020bw203" path="res://common/pickable/weapon_pickup_component.gd" id="1_dk2x0"]
+[ext_resource type="PackedScene" uid="uid://dhk8kirgbvxff" path="res://entities/weapons/stepler/stapler_weapon.tscn" id="4_0ipc2"]
+[ext_resource type="ArrayMesh" uid="uid://wasj653gusls" path="res://entities/weapons/stepler/stepler_low-poly.obj" id="4_b6b70"]
+[ext_resource type="Script" uid="uid://c0750cvk0yvfp" path="res://common/simple_animations/floatable_object.gd" id="5_cj5qq"]
+[ext_resource type="Resource" uid="uid://co1qg1007m7q6" path="res://entities/weapons/stepler/stapler_parameters.tres" id="5_rtwyd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_b6b70"]
+
+[node name="PickupStapler" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.165728, 0.153568, 0, -0.153568, 0.165728, 0, 0, 0, 0.225941, -0.047401, -0.012438, 0.0336375)
+mesh = ExtResource("4_b6b70")
+
+[node name="FloatableObject" type="Node3D" parent="." node_paths=PackedStringArray("movable_object")]
+script = ExtResource("5_cj5qq")
+float_amplitude_x = 0.0
+float_frequency_x = 0.0
+float_amplitude_y = 0.0
+float_frequency_y = 0.0
+movable_object = NodePath("../MeshInstance3D")
+metadata/_custom_type_script = "uid://c0750cvk0yvfp"
+
+[node name="WeaponPickupComponent" type="Area3D" parent="."]
+script = ExtResource("1_dk2x0")
+weapon_scene = ExtResource("4_0ipc2")
+weapon_parameters = ExtResource("5_rtwyd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WeaponPickupComponent"]
+shape = SubResource("SphereShape3D_b6b70")

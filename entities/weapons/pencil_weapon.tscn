@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://clc7y651x40hg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+radius = 0.02
+height = 0.3
+
+[node name="PencilWeapon" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.3, -0.2, -0.5)
+mesh = SubResource("CapsuleMesh_1")

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqx8n2m3k4p5q"]
+
+[ext_resource type="Script" uid="uid://dxm0h7n1txkuu" path="res://common/visual/shield_visual.gd" id="1_shield"]
+
+[node name="ShieldVisual" type="Node3D"]
+script = ExtResource("1_shield")
+
+[node name="ShieldMesh" type="MeshInstance3D" parent="."]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bm8k6n2l9p3q"]
+
+[ext_resource type="PackedScene" uid="uid://b5eqrtavbhohw" path="res://common/ui/dialog_ui.tscn" id="1_dialog_ui"]
+
+[node name="Dialog2" instance=ExtResource("1_dialog_ui")]
+dialog_json_path = "res://entities/dialogs/dialog_2.json" 

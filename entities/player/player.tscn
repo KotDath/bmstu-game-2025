@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://bnwilbbt1ciav"]
+
+[ext_resource type="Script" uid="uid://conprby5ihkjk" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="Resource" uid="uid://duq0gio218g4l" path="res://common/resources/weapon_parameters.tres" id="2_abrql"]
+[ext_resource type="PackedScene" uid="uid://bdbjn25k1hwbk" path="res://common/health/health_component.tscn" id="4_health"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sfv1e"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sfv1e"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_symyc")
+dash_force = 30.0
+dash_cooldown = 5.0
+weapon_params = ExtResource("2_abrql")
+weapon_lag_speed = 24.0
+strafe_tilt_amount = 0.03
+
+[node name="HealthComponent" parent="." instance=ExtResource("4_health")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715704, 0)
+
+[node name="WeaponHolder" type="Node3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.427168, -0.409109, -0.451329)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_sfv1e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_sfv1e")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+
+[node name="BuffTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="BuffTimer" to="." method="_on_buff_timer_timeout"]

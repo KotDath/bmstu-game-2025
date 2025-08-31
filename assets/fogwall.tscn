@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://gnodo7fw0l7m"]
+
+[sub_resource type="FogMaterial" id="FogMaterial_1pcgt"]
+density = 0.8655
+albedo = Color(0.903598, 0.903598, 0.903598, 1)
+emission = Color(0.165279, 0.305689, 0.494027, 1)
+height_falloff = 0.316518
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1pcgt"]
+size = Vector3(450, 50, 10)
+
+[node name="Fogwall" type="Node3D"]
+
+[node name="FogVolume" type="FogVolume" parent="."]
+size = Vector3(446.099, 30.5391, 14.8774)
+shape = 0
+material = SubResource("FogMaterial_1pcgt")
+
+[node name="Area3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_1pcgt")

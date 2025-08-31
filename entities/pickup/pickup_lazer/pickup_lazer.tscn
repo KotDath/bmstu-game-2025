@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://bx7m2k5oap4r"]
+
+[ext_resource type="Script" uid="uid://c0750cvk0yvfp" path="res://common/simple_animations/floatable_object.gd" id="1_ubw1w"]
+[ext_resource type="PackedScene" uid="uid://rwh7sy5honwm" path="res://entities/weapons/lazer/lazer_weapon.tscn" id="2_lazer"]
+[ext_resource type="Script" uid="uid://bngf2020bw203" path="res://common/pickable/weapon_pickup_component.gd" id="2_taprc"]
+[ext_resource type="Resource" uid="uid://cysb0ijteqa1y" path="res://entities/weapons/tubus/tubus_parameters.tres" id="4_kwbpf"]
+[ext_resource type="ArrayMesh" uid="uid://byog88k4x0p8u" path="res://entities/weapons/lazer/лазерная_указка.obj" id="5_bw2rw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4tdu6"]
+
+[node name="PickupLazer" type="Node3D"]
+
+[node name="FloatableObject" type="Node3D" parent="." node_paths=PackedStringArray("movable_object")]
+script = ExtResource("1_ubw1w")
+float_amplitude_x = 0.0
+float_frequency_x = 0.0
+float_amplitude_y = 0.0
+float_frequency_y = 0.0
+movable_object = NodePath("../MeshInstance3D")
+metadata/_custom_type_script = "uid://c0750cvk0yvfp"
+
+[node name="WeaponPickupComponent" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00396335, -0.0061419, -0.00574732)
+script = ExtResource("2_taprc")
+weapon_scene = ExtResource("2_lazer")
+weapon_parameters = ExtResource("4_kwbpf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WeaponPickupComponent"]
+shape = SubResource("SphereShape3D_4tdu6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0611612, 0.0611612, 0, -0.0611612, 0.0611612, 0, 0, 0, 0.086495, 0, 0, -0.209872)
+mesh = ExtResource("5_bw2rw")

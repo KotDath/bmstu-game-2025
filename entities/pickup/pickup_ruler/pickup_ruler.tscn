@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://cy8n3k6o0q6t"]
+
+[ext_resource type="Script" uid="uid://c0750cvk0yvfp" path="res://common/simple_animations/floatable_object.gd" id="1_float"]
+[ext_resource type="Script" uid="uid://bngf2020bw203" path="res://common/pickable/weapon_pickup_component.gd" id="2_pickup"]
+[ext_resource type="PackedScene" uid="uid://cducoi5euwgsn" path="res://entities/weapons/ruler/ruler_weapon.tscn" id="3_ruler"]
+[ext_resource type="WeaponParameters" uid="uid://2m4rb3okmnq3" path="res://entities/weapons/ruler/ruler_parameters.tres" id="4_ruler_params"]
+[ext_resource type="Script" uid="uid://dyuw6ih7ruj7r" path="res://entities/pickup/pickup_ruler/rotate_animation.gd" id="5_rotate"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 1.0
+
+[node name="PickupRuler" type="Node3D"]
+
+[node name="FloatableObject" type="Node3D" parent="." node_paths=PackedStringArray("movable_object")]
+script = ExtResource("1_float")
+float_amplitude_x = 0.0
+float_frequency_x = 0.0
+float_amplitude_y = 0.1
+float_frequency_y = 1.0
+movable_object = NodePath("../RulerModel")
+
+[node name="WeaponPickupComponent" type="Area3D" parent="."]
+script = ExtResource("2_pickup")
+weapon_scene = ExtResource("3_ruler")
+weapon_parameters = ExtResource("4_ruler_params")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WeaponPickupComponent"]
+shape = SubResource("SphereShape3D_1")
+
+[node name="RulerModel" parent="." instance=ExtResource("3_ruler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+script = ExtResource("5_rotate")

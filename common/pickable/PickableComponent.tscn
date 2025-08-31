@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctfj1qfg715vq"]
+
+[ext_resource type="Script" uid="uid://dnhpt5o7laf04" path="res://common/pickable/pickable_component.gd" id="1_y52d5"]
+
+[node name="PickableComponent" type="Area3D"]
+script = ExtResource("1_y52d5")

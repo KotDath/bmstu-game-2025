@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://staplexxx"]
+
+[ext_resource type="Script" path="res://entities/projectiles/staple.gd" id="1_script"]
+
+[sub_resource type="BoxMesh" id="1_mesh"]
+size = Vector3(0.02, 0.02, 0.06)
+
+[sub_resource type="SphereShape3D" id="2_shape"]
+radius = 0.03
+
+[node name="Staple" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("1_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("2_shape")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = false
+

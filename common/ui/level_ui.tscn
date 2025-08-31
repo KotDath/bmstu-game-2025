@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3 uid="uid://by5tnhmb727uu"]
+
+[ext_resource type="Script" uid="uid://ukfy7lbbba4u" path="res://common/ui/level_ui.gd" id="1_levelui"]
+
+[node name="LevelUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_levelui")
+
+[node name="KillsLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = -100.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Заботано: 0/10"
+
+[node name="TimeLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "Время: 02:00"
+horizontal_alignment = 2
+
+[node name="JacketsLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 40.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Куртки: 0/0"

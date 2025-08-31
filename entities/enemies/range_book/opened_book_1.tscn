@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://unuqa8w4y3rt"]
+
+[ext_resource type="PackedScene" uid="uid://difgolucysw8l" path="res://entities/enemies/range_book/opened_book_1.glb" id="1_ltv2s"]
+
+[node name="opened_book_1" instance=ExtResource("1_ltv2s")]
+
+[node name="Cube" parent="." index="0"]
+transform = Transform3D(-1, -8.74228e-08, 0, 0, 0, -1, 8.74228e-08, -1, 0, 0, 0, 0)
+
+[node name="Cube_001" parent="." index="1"]
+transform = Transform3D(-1, -8.74228e-08, 0, 0, 0, -1, 8.74228e-08, -1, 0, 0, 0, 0)
+
+[node name="Text" parent="." index="2"]
+transform = Transform3D(-1, -8.74228e-08, 0, 0, 0, -1, 8.74228e-08, -1, 0, 0, 0, 0)
+
+[node name="Text_001" parent="." index="3"]
+transform = Transform3D(-1, -8.74228e-08, 0, 0, 0, -1, 8.74228e-08, -1, 0, 0, 0, 0)
+
+[node name="Text_002" parent="." index="4"]
+transform = Transform3D(-1, -8.74228e-08, 0, 0, 0, -1, 8.74228e-08, -1, 0, 0, 0, 0)

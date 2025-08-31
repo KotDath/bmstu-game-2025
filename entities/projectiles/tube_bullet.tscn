@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://dwbj4fxat3eqm"]
+
+[ext_resource type="Script" uid="uid://deg20xe2fwink" path="res://entities/projectiles/pencil_bullet.gd" id="1_escno"]
+[ext_resource type="PackedScene" uid="uid://iepsjqyk2b2d" path="res://entities/weapons/tubus/chertej.tscn" id="2_escno"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.02
+height = 0.3
+
+[node name="PencilBullet" type="Area3D"]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_escno")
+speed = 30.0
+damage = 100.0
+lifetime = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1, -8.74228e-08, 0, 0, 0, -1, 8.74228e-08, -1, 0, 0, 0, -1.25588)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="chertej" parent="." instance=ExtResource("2_escno")]
+transform = Transform3D(0.192976, -0.000136282, -4.43097e-05, 4.45166e-05, 0.000293572, 0.192976, -0.000136215, -0.192976, 0.000293603, 0.058404, 0.129641, -2.43591)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://j6dmn6smiavs"]
+
+[ext_resource type="PackedScene" uid="uid://d2hjsecxat4wv" path="res://entities/pickup/pickup_jacket/2.fbx" id="1_yximd"]
+
+[node name="2" instance=ExtResource("1_yximd")]
+
+[node name="Mesh1" parent="." index="0"]
+transform = Transform3D(100, 0, 0, 0, -100, -1.62921e-05, 0, 1.62921e-05, -100, 0, 0.532203, -5.14708e-08)

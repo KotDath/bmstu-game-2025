@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwwgncc2aj3w6"]
+
+[ext_resource type="Script" uid="uid://bam3gtne5livl" path="res://common/counter/counter.gd" id="1_xw07f"]
+
+[node name="Counter" type="Node3D"]
+script = ExtResource("1_xw07f")

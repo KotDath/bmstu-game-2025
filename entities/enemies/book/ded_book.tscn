@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://wwqu1wmylv02"]
+
+[ext_resource type="PackedScene" uid="uid://b0ejfwe32r8rl" path="res://entities/enemies/book/ded_book.glb" id="1_1nsn8"]
+
+[node name="ded_book" instance=ExtResource("1_1nsn8")]

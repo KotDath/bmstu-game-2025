@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://bg5ymi6chkq52"]
+
+[ext_resource type="Script" uid="uid://c0750cvk0yvfp" path="res://common/simple_animations/floatable_object.gd" id="2_vhage"]
+[ext_resource type="Script" uid="uid://bngf2020bw203" path="res://common/pickable/weapon_pickup_component.gd" id="3_dk3mn"]
+[ext_resource type="PackedScene" uid="uid://b6h0qrn641d1w" path="res://entities/weapons/tubus/tube_weapon.tscn" id="3_eqnx3"]
+[ext_resource type="Resource" uid="uid://cysb0ijteqa1y" path="res://entities/weapons/tubus/tubus_parameters.tres" id="4_eqnx3"]
+[ext_resource type="PackedScene" uid="uid://c7tuvri00rlmj" path="res://entities/weapons/tubus/tubus.tscn" id="5_eqnx3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8f2lr"]
+
+[node name="PickupPencil" type="Node3D"]
+
+[node name="FloatableObject" type="Node3D" parent="." node_paths=PackedStringArray("movable_object")]
+script = ExtResource("2_vhage")
+float_amplitude_x = 0.0
+float_frequency_x = 0.0
+float_amplitude_y = 0.0
+float_frequency_y = 0.0
+movable_object = NodePath("../chertej")
+metadata/_custom_type_script = "uid://c0750cvk0yvfp"
+
+[node name="WeaponPickupComponent" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00396335, -0.0061419, -0.00574732)
+script = ExtResource("3_dk3mn")
+weapon_scene = ExtResource("3_eqnx3")
+weapon_parameters = ExtResource("4_eqnx3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WeaponPickupComponent"]
+shape = SubResource("SphereShape3D_8f2lr")
+
+[node name="chertej" parent="." instance=ExtResource("5_eqnx3")]
+transform = Transform3D(0.0629615, 0.056944, 0, -0.056944, 0.0629615, 0, 0, 0, 0.0848927, 0.0178257, -0.171141, -0.278289)

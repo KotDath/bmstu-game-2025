@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3 uid="uid://cvjn14hc1u2bh"]
+
+[ext_resource type="Script" uid="uid://yojxs3h6pqc2" path="res://common/ui/interaction_ui.gd" id="1_vbumk"]
+[ext_resource type="FontFile" uid="uid://b5aaw5ac6at6k" path="res://assets/fonts/vcrosdmonorus_vhsicons.ttf" id="2_kcdvq"]
+[ext_resource type="PackedScene" uid="uid://b6xm5l8qjvn2r" path="res://common/ui/player_health_ui.tscn" id="3_health"]
+
+[node name="InteractionUi" type="CanvasLayer"]
+script = ExtResource("1_vbumk")
+
+[node name="InteractionLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("2_kcdvq")
+
+[node name="PlayerHealthUI" parent="." instance=ExtResource("3_health")]

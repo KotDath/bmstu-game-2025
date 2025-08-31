@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6h0qrn641d1w"]
+
+[ext_resource type="PackedScene" uid="uid://c7tuvri00rlmj" path="res://entities/weapons/tubus/tubus.tscn" id="1_pmvqw"]
+
+[node name="TubeWeapon" type="Node3D"]
+
+[node name="chertej" parent="." instance=ExtResource("1_pmvqw")]
+transform = Transform3D(0.282696, 0, 0, 0, 3.70712e-08, 0.282696, 0, -0.282696, 3.70712e-08, 0, 0, 0)

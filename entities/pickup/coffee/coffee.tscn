@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvp88yib11g33"]
+
+[ext_resource type="Script" uid="uid://dhw5qxrf8y13k" path="res://entities/pickup/coffee/coffee.gd" id="1_hbqpx"]
+[ext_resource type="PackedScene" uid="uid://ctfj1qfg715vq" path="res://common/pickable/PickableComponent.tscn" id="3_u1yww"]
+[ext_resource type="ArrayMesh" uid="uid://maurlmv1832h" path="res://entities/pickup/coffee/cup_coffe_low-polly.obj" id="4_hbqpx"]
+[ext_resource type="Script" uid="uid://c0750cvk0yvfp" path="res://common/simple_animations/floatable_object.gd" id="4_s050a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.8
+
+[node name="Coffee" type="Node3D"]
+script = ExtResource("1_hbqpx")
+
+[node name="PickableComponent" parent="." instance=ExtResource("3_u1yww")]
+interaction_text = "Подобрать аптечку [F]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickableComponent"]
+shape = SubResource("SphereShape3D_1")
+
+[node name="FloatableObject" type="Node3D" parent="." node_paths=PackedStringArray("movable_object")]
+script = ExtResource("4_s050a")
+rotation_speed = 20.0
+float_amplitude_x = 0.0
+float_frequency_x = 0.0
+float_amplitude_y = 0.2
+float_frequency_y = 0.5
+movable_object = NodePath("../MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.310718, 0, 0, 0, 0.310718, 0, 0, 0, 0.310718, 0, 0, 0)
+mesh = ExtResource("4_hbqpx")

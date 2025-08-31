@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5ipqbq1l5sgk"]
+
+[ext_resource type="Script" uid="uid://djlpub7b0dpkd" path="res://common/ai/follow_component.gd" id="1_ypo6w"]
+
+[node name="FollowComponent" type="Node3D"]
+script = ExtResource("1_ypo6w")

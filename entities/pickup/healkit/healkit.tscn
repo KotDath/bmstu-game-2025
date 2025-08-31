@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://cwan2k8o1p7s"]
+
+[ext_resource type="Script" uid="uid://bjyxpfwcwjfl7" path="res://entities/pickup/healkit/healkit.gd" id="1_healkit"]
+[ext_resource type="AudioStream" uid="uid://dg71u1k0op6a6" path="res://entities/pickup/healkit/02_Heal_02.wav" id="2_mkqvm"]
+[ext_resource type="PackedScene" uid="uid://ctfj1qfg715vq" path="res://common/pickable/PickableComponent.tscn" id="2_pickable"]
+[ext_resource type="Script" uid="uid://c0750cvk0yvfp" path="res://common/simple_animations/floatable_object.gd" id="3_float"]
+[ext_resource type="PackedScene" uid="uid://c3hrrb3voy7rt" path="res://entities/pickup/healkit/julien.glb" id="4_dhsqe"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.8
+
+[node name="Healkit" type="Node3D"]
+script = ExtResource("1_healkit")
+pickup_sound = ExtResource("2_mkqvm")
+
+[node name="PickableComponent" parent="." instance=ExtResource("2_pickable")]
+interaction_text = "Подобрать аптечку [F]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickableComponent"]
+shape = SubResource("SphereShape3D_1")
+
+[node name="FloatableObject" type="Node3D" parent="." node_paths=PackedStringArray("movable_object")]
+script = ExtResource("3_float")
+rotation_speed = 45.0
+float_amplitude_x = 0.0
+float_frequency_x = 0.0
+float_amplitude_y = 0.15
+float_frequency_y = 0.5
+movable_object = NodePath("../julien")
+
+[node name="julien" parent="." instance=ExtResource("4_dhsqe")]
+transform = Transform3D(0.359968, 0, 0, 0, 0.359968, 0, 0, 0, 0.359968, 0, 0, 0)

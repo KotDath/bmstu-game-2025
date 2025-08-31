@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponParameters" load_steps=4 format=3 uid="uid://cub7l1lvjfrki"]
+
+[ext_resource type="AudioStream" uid="uid://0p73tofarhya" path="res://assets/audio/pencilHit.wav" id="1_4vnfk"]
+[ext_resource type="PackedScene" uid="uid://c1mqpgn7hboof" path="res://entities/projectiles/pencil_bullet.tscn" id="1_452vu"]
+[ext_resource type="Script" uid="uid://bfmp2vcjh2vqt" path="res://common/resources/weapon_parameters.gd" id="1_fyqm6"]
+
+[resource]
+script = ExtResource("1_fyqm6")
+weapon_sway_x = 0.1
+weapon_sway_y = 0.05
+weapon_sway_time = 1.0
+weapon_sway_amount = 0.02
+weapon_sway_speed = 8.0
+is_automatic = true
+weapon_cooldown = 0.1
+recoil_force = 0.02
+recoil_recovery_speed = 1.0
+max_recoil = 0.5
+projectile_scene = ExtResource("1_452vu")
+projectile_speed = 20.0
+projectile_damage = 25.0
+spread_angle = 2.0
+fire_sound = ExtResource("1_4vnfk")

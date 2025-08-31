@@ -1,0 +1,53 @@
+[gd_scene load_steps=15 format=3 uid="uid://dj2ehy1nl0c5m"]
+
+[ext_resource type="Script" uid="uid://cq5whqoubmfi4" path="res://entities/pickup/backpack/backpack.gd" id="1_t201v"]
+[ext_resource type="PackedScene" uid="uid://ctfj1qfg715vq" path="res://common/pickable/PickableComponent.tscn" id="1_v4mjq"]
+[ext_resource type="Script" uid="uid://ce5p5vg3gcxqc" path="res://entities/pickup/backpack/drop_item_resource.gd" id="2_g5aau"]
+[ext_resource type="ArrayMesh" uid="uid://c7jj7402bq0uu" path="res://entities/pickup/backpack/model.obj" id="2_rc7g6"]
+[ext_resource type="PackedScene" uid="uid://s5nft0642ngq" path="res://entities/pickup/pickup_pencil/pickup_pencil.tscn" id="3_t3tpb"]
+[ext_resource type="PackedScene" uid="uid://bg5ymi6chkq52" path="res://entities/pickup/pickup_tubus/pickup_tubus.tscn" id="4_t3tpb"]
+[ext_resource type="PackedScene" uid="uid://bx7m2k5oap4r" path="res://entities/pickup/pickup_lazer/pickup_lazer.tscn" id="5_ircyn"]
+[ext_resource type="AudioStream" uid="uid://chqrk22qpouds" path="res://entities/pickup/backpack/backpackOpen.mp3" id="6_c1mvu"]
+[ext_resource type="PackedScene" uid="uid://cy8n3k6o0q6t" path="res://entities/pickup/pickup_ruler/pickup_ruler.tscn" id="6_io6ns"]
+
+[sub_resource type="Resource" id="Resource_ircyn"]
+script = ExtResource("2_g5aau")
+scene = ExtResource("3_t3tpb")
+chance = 0.0
+
+[sub_resource type="Resource" id="Resource_c1mvu"]
+script = ExtResource("2_g5aau")
+scene = ExtResource("4_t3tpb")
+chance = 0.0
+metadata/_custom_type_script = "uid://ce5p5vg3gcxqc"
+
+[sub_resource type="Resource" id="Resource_io6ns"]
+script = ExtResource("2_g5aau")
+scene = ExtResource("5_ircyn")
+chance = 0.0
+metadata/_custom_type_script = "uid://ce5p5vg3gcxqc"
+
+[sub_resource type="Resource" id="Resource_gth5x"]
+script = ExtResource("2_g5aau")
+scene = ExtResource("6_io6ns")
+chance = 1.0
+metadata/_custom_type_script = "uid://ce5p5vg3gcxqc"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t201v"]
+radius = 1.34
+
+[node name="Backpack" type="Node3D"]
+script = ExtResource("1_t201v")
+drop_items = Array[ExtResource("2_g5aau")]([SubResource("Resource_ircyn"), SubResource("Resource_c1mvu"), SubResource("Resource_io6ns"), SubResource("Resource_gth5x")])
+pickup_sound = ExtResource("6_c1mvu")
+
+[node name="PickableComponent" parent="." instance=ExtResource("1_v4mjq")]
+interaction_text = null
+interaction_key = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickableComponent"]
+shape = SubResource("SphereShape3D_t201v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.138566, 0.224151, 0)
+mesh = ExtResource("2_rc7g6")

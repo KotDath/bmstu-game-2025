@@ -1,0 +1,508 @@
+[gd_scene load_steps=15 format=3 uid="uid://bcnluvnlcg51q"]
+
+[ext_resource type="PackedScene" uid="uid://bnwilbbt1ciav" path="res://entities/player/player.tscn" id="2_hx0cu"]
+[ext_resource type="PackedScene" uid="uid://b47uf41jqtbch" path="res://assets/locations/bmstu.glb" id="2_n575q"]
+[ext_resource type="PackedScene" uid="uid://gnodo7fw0l7m" path="res://assets/fogwall.tscn" id="3_n575q"]
+[ext_resource type="PackedScene" uid="uid://cxcov8yp6mo64" path="res://assets/fence.fbx" id="4_wlg84"]
+[ext_resource type="PackedScene" uid="uid://d0dk8d4n2yaji" path="res://common/managers/game_manager.tscn" id="5_game_manager"]
+[ext_resource type="Script" uid="uid://dv5ahs7ogdln3" path="res://stages/spawner.gd" id="6_spawner"]
+[ext_resource type="PackedScene" uid="uid://dj2ehy1nl0c5m" path="res://entities/pickup/backpack/backpack.tscn" id="7_obn71"]
+[ext_resource type="PackedScene" uid="uid://c6c782c1slxlc" path="res://entities/pickup/pickup_jacket/pickup_jacket.tscn" id="8_3cxhw"]
+
+[sub_resource type="Environment" id="Environment_cbhkf"]
+background_mode = 1
+background_color = Color(0.5, 0.7, 1, 1)
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.3
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0172
+volumetric_fog_detail_spread = 6.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_2iyo4"]
+vertices = PackedVector3Array(-224.5, 1, -224.5, -224.5, 1, 224.5, 224.5, 1, 224.5, 224.5, 1, -224.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hx0cu"]
+size = Vector3(500, 1, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n575q"]
+albedo_color = Color(0.3, 0.6, 0.3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wlg84"]
+size = Vector3(500, 1, 500)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1c4w0"]
+size = Vector3(1, 6.18408, 7.15186)
+
+[node name="Course1" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.995821, 0.0356873, -0.0840688, 0.0500541, 0.55668, 0.829218, 0.0763921, -0.82996, 0.552567, 0, 10, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cbhkf")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.421677, 0.0412388, -33.1862)
+navigation_mesh = SubResource("NavigationMesh_2iyo4")
+
+[node name="Ground" type="StaticBody3D" parent="NavigationRegion3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Ground"]
+mesh = SubResource("BoxMesh_hx0cu")
+surface_material_override/0 = SubResource("StandardMaterial3D_n575q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Ground"]
+transform = Transform3D(0.989241, 0, 0, 0, 0.989241, 0, 0, 0, 0.989241, 0, 0, 0)
+shape = SubResource("BoxShape3D_wlg84")
+
+[node name="Player" parent="." instance=ExtResource("2_hx0cu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.42474, 57.0107)
+
+[node name="Fogwall" parent="." instance=ExtResource("3_n575q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.1006, 176.747)
+
+[node name="Fogwall4" parent="." instance=ExtResource("3_n575q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.94122, 12.7049, -273.427)
+
+[node name="Fogwall2" parent="." instance=ExtResource("3_n575q")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -238.605, 13.1006, -41.7982)
+
+[node name="Fogwall3" parent="." instance=ExtResource("3_n575q")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 254.966, 13.1006, -41.7983)
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+min_spawn_distance = 20.0
+max_spawn_distance = 50.0
+spawn_interval = 1.5
+max_enemies = 15
+
+[node name="bmstu" parent="." instance=ExtResource("2_n575q")]
+transform = Transform3D(75, 0, 0, 0, 75, 0, 0, 0, 75, -1.0988, 11.5227, 37.8613)
+
+[node name="fence11" type="Node3D" parent="."]
+
+[node name="fence" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence11" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence12" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154.47, 0, 0)
+
+[node name="fence" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence12" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence13" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -68.0454, 0.319068, 96.117)
+
+[node name="fence" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence13" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence14" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -68.0454, 0.319068, -40.7615)
+
+[node name="fence" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence14" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence15" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -68.0454, 0.319068, -177.321)
+
+[node name="fence" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence15" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence16" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -164.453, 0.319075, -91.4693)
+
+[node name="fence" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence16" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence17" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -26.6911, 0.319075, -91.4693)
+
+[node name="fence" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence17" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence18" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 109.23, 0.319075, -91.4692)
+
+[node name="fence" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence11" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -82.0699, 0.591772, 159.759)
+
+[node name="fence12" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -95.7712, 0.591772, 159.759)
+
+[node name="fence13" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -109.819, 0.591772, 159.759)
+
+[node name="fence14" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(-1.00292e-08, 0, 0.229442, 0, 0.229442, 0, -0.229442, 0, -1.00292e-08, -114.76, 0.591772, 143.267)
+
+[node name="fence15" parent="fence18" instance=ExtResource("4_wlg84")]
+transform = Transform3D(-1.00292e-08, 0, 0.229442, 0, 0.229442, 0, -0.229442, 0, -1.00292e-08, -114.76, 0.591772, 157.033)
+
+[node name="fence19" type="Node3D" parent="."]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 64.5822, 0.319075, -162.892)
+
+[node name="fence" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence19" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence20" type="Node3D" parent="."]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 64.5822, 0.319075, -26.6521)
+
+[node name="fence" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence20" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="fence21" type="Node3D" parent="."]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 64.5822, 0.319075, 109.852)
+
+[node name="fence" parent="fence21" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence21" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence21" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence21" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence21" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence21" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence21" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence21" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.280492, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -42.4281, 0.591772, 159.759)
+
+[node name="fence22" type="Node3D" parent="."]
+transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, 159.754, 0.319075, -1.31941)
+
+[node name="fence" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="fence5" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 0.0173969, 0.591772, 159.759)
+
+[node name="fence6" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -13.6487, 0.591772, 159.759)
+
+[node name="fence7" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -27.35, 0.591772, 159.759)
+
+[node name="fence8" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -41.0513, 0.591772, 159.759)
+
+[node name="fence9" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -54.6634, 0.591772, 159.759)
+
+[node name="fence10" parent="fence22" instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, -68.3647, 0.591772, 159.759)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.6931, 3.69506, 33.3973)
+shape = SubResource("BoxShape3D_1c4w0")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.5994, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.5995, 3.69506, 33.3973)
+shape = SubResource("BoxShape3D_1c4w0")
+
+[node name="Backpack" parent="." instance=ExtResource("7_obn71")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2896, 0.876544, 76.5105)
+
+[node name="PickupJacket" parent="." instance=ExtResource("8_3cxhw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8567, 0.710603, 83.6388)
+
+[node name="GameManager" parent="." instance=ExtResource("5_game_manager")]

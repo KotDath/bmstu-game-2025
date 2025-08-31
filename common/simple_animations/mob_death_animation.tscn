@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bo327uokjyn51"]
+
+[ext_resource type="Script" uid="uid://dom8ia0biqfrd" path="res://common/simple_animations/mob_death_animation.gd" id="1_f12ip"]
+
+[node name="MobDeathAnimation" type="Node3D"]
+script = ExtResource("1_f12ip")

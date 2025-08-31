@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://2fnxonqdr36g"]
+
+[ext_resource type="FontFile" uid="uid://b5aaw5ac6at6k" path="res://assets/fonts/vcrosdmonorus_vhsicons.ttf" id="1_32a5h"]
+[ext_resource type="Script" uid="uid://bdbnevuqlppbl" path="res://stages/main_menu.gd" id="1_eldpe"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_eldpe")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -387.0
+offset_top = -196.0
+offset_right = 387.0
+offset_bottom = 196.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/CenterContainer"]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_32a5h")
+text = "Начать игру"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(577, 325)
+
+[connection signal="button_down" from="CanvasLayer/CenterContainer/Button" to="." method="_on_button_button_down"]

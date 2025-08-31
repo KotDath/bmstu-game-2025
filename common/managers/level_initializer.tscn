@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1am4k6n8p3r"]
+
+[ext_resource type="Script" path="res://common/managers/level_initializer.gd" id="1_levelinit"]
+
+[node name="LevelInitializer" type="Node"]
+script = ExtResource("1_levelinit")
+required_kills = 10
+level_time = 120.0 

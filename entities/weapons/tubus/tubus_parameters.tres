@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponParameters" load_steps=3 format=3 uid="uid://cysb0ijteqa1y"]
+
+[ext_resource type="PackedScene" uid="uid://dwbj4fxat3eqm" path="res://entities/projectiles/tube_bullet.tscn" id="1_uaps1"]
+[ext_resource type="Script" uid="uid://bfmp2vcjh2vqt" path="res://common/resources/weapon_parameters.gd" id="2_s7eeb"]
+
+[resource]
+script = ExtResource("2_s7eeb")
+weapon_sway_x = 0.0
+weapon_sway_y = 0.05
+weapon_sway_time = 1.0
+weapon_sway_amount = 0.02
+weapon_sway_speed = 8.0
+is_automatic = false
+weapon_cooldown = 1.0
+recoil_force = 0.5
+recoil_recovery_speed = 0.5
+max_recoil = 0.5
+projectile_scene = ExtResource("1_uaps1")
+projectile_speed = 20.0
+projectile_damage = 100.0
+spread_angle = 2.0

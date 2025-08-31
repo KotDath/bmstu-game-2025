@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0lwoikg5culn"]
+
+[ext_resource type="Script" uid="uid://3l03i0nmpygj" path="res://entities/projectiles/melee_sweep.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(0.45, 0.45, 2.2)
+
+[node name="MeleeSweep" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1")
+lifetime = 1.0
+knockback_strength = 180.0
+knockback_time = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("1")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true

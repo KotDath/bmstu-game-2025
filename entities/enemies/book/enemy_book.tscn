@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://clgt4jn8lej5a"]
+
+[ext_resource type="Script" uid="uid://c4debst3gs3b3" path="res://common/enemy/enemy.gd" id="1_8fok0"]
+[ext_resource type="PackedScene" uid="uid://dn630cpk6x6v" path="res://common/simple_animations/FloatableObject.tscn" id="1_qgfue"]
+[ext_resource type="PackedScene" uid="uid://beukb7oru6cdk" path="res://entities/enemies/book/closed_eng.tscn" id="2_8fok0"]
+[ext_resource type="PackedScene" uid="uid://c5ipqbq1l5sgk" path="res://common/ai/FollowComponent.tscn" id="2_cgjhu"]
+[ext_resource type="Script" uid="uid://cbx45s76khc1j" path="res://common/health/health_component.gd" id="3_cgjhu"]
+[ext_resource type="PackedScene" uid="uid://wwqu1wmylv02" path="res://entities/enemies/book/ded_book.tscn" id="3_gccst"]
+[ext_resource type="PackedScene" uid="uid://d0uiurfnkgl7u" path="res://entities/enemies/book/work_book.tscn" id="4_hmkkt"]
+[ext_resource type="Script" uid="uid://c4i5u7gl0sfh4" path="res://common/ai/melee_attack_component.gd" id="8_ga5vb"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hmkkt"]
+height = 2.8208
+radius = 1.03613
+
+[node name="EnemyBook" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_8fok0")
+attack_cooldown = 2.0
+book_meshes = Array[PackedScene]([ExtResource("2_8fok0"), ExtResource("3_gccst"), ExtResource("4_hmkkt")])
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="FollowComponent" parent="." instance=ExtResource("2_cgjhu")]
+attack_distance = 3.0
+
+[node name="FloatableObject" parent="." node_paths=PackedStringArray("movable_object") instance=ExtResource("1_qgfue")]
+rotation_speed = 0.0
+float_frequency_x = 1.0
+float_frequency_y = 1.0
+is_sym = true
+movable_object = NodePath("../PivotPoint")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_cgjhu")
+metadata/_custom_type_script = "uid://cbx45s76khc1j"
+
+[node name="PivotPoint" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.60265, 0)
+shape = SubResource("CylinderShape3D_hmkkt")
+
+[node name="AttackComponent" type="Node3D" parent="."]
+script = ExtResource("8_ga5vb")
+attack_range = 1000.0

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponParameters" load_steps=3 format=3 uid="uid://co1qg1007m7q6"]
+
+[ext_resource type="Script" uid="uid://bfmp2vcjh2vqt" path="res://common/resources/weapon_parameters.gd" id="1_puynm"]
+[ext_resource type="PackedScene" path="res://entities/projectiles/staple.tscn" id="2_staple_scene"]
+
+[resource]
+script = ExtResource("1_puynm")
+weapon_sway_x = 0.1
+weapon_sway_y = 0.05
+weapon_sway_time = 1.0
+weapon_sway_amount = 0.02
+weapon_sway_speed = 8.0
+is_automatic = true
+weapon_cooldown = 0.2
+recoil_force = 0.1
+recoil_recovery_speed = 1.0
+max_recoil = 0.5
+projectile_scene = ExtResource("2_staple_scene")
+projectile_speed = 35.0
+projectile_damage = 10.0
+spread_angle = 3.0

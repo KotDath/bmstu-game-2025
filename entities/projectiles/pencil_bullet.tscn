@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1mqpgn7hboof"]
+
+[ext_resource type="Script" uid="uid://deg20xe2fwink" path="res://entities/projectiles/pencil_bullet.gd" id="1_abcde"]
+[ext_resource type="ArrayMesh" uid="uid://ndmsw747aq2k" path="res://entities/weapons/pencil/pencil_full.obj" id="2_xwffc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.02
+height = 0.3
+
+[node name="PencilBullet" type="Area3D"]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_abcde")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.151314, -1.32283e-08, 0, 0, 0, -0.151314, 1.32283e-08, -0.151314, 0, 0, -0.22616, -1.25588)
+mesh = ExtResource("2_xwffc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1, -8.74228e-08, 0, 0, 0, -1, 8.74228e-08, -1, 0, 0, 0, -1.25588)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://rwh7sy5honwm"]
+
+[ext_resource type="Script" uid="uid://dv5hi2km0cual" path="res://entities/weapons/lazer/lazer_weapon.gd" id="1_lazer"]
+
+[node name="LazerWeapon" type="Node3D"]
+script = ExtResource("1_lazer")
+
+[node name="LaserLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2.98023e-08, -1, 0, 1, 2.98023e-08, 0, 0, -1)
+
+[node name="RayCast3D" type="RayCast3D" parent="."]

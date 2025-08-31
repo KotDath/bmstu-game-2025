@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2trvf32omm17"]
+
+[ext_resource type="PackedScene" uid="uid://eo6jv8qt04v4" path="res://entities/weapons/tubus/chertej.glb" id="1_4r2d5"]
+
+[node name="chertej" instance=ExtResource("1_4r2d5")]

@@ -1,0 +1,17 @@
+[gd_resource type="WeaponParameters" script_class="WeaponParameters" format=3]
+
+[resource]
+weapon_sway_amount = 0.03
+weapon_sway_speed = 8.0
+weapon_sway_x = 0.02
+weapon_sway_y = 0.015
+weapon_sway_time = 1.8
+is_automatic = false
+weapon_cooldown = 0.8
+recoil_force = 0.05
+recoil_recovery_speed = 3.0
+max_recoil = 0.2
+spread_angle = 0.0
+projectile_speed = 0.0
+projectile_scene = null
+fire_sound = null

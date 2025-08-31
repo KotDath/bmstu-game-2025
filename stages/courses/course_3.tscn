@@ -1,0 +1,82 @@
+[gd_scene load_steps=12 format=3 uid="uid://crh86wx471wdk"]
+
+[ext_resource type="PackedScene" uid="uid://bnwilbbt1ciav" path="res://entities/player/player.tscn" id="2_hx0cu"]
+[ext_resource type="PackedScene" uid="uid://b47uf41jqtbch" path="res://assets/locations/bmstu.glb" id="2_n575q"]
+[ext_resource type="PackedScene" uid="uid://gnodo7fw0l7m" path="res://assets/fogwall.tscn" id="3_n575q"]
+[ext_resource type="PackedScene" uid="uid://cxcov8yp6mo64" path="res://assets/fence.fbx" id="4_wlg84"]
+[ext_resource type="PackedScene" uid="uid://d0dk8d4n2yaji" path="res://common/managers/game_manager.tscn" id="5_game_manager"]
+[ext_resource type="Script" uid="uid://dv5ahs7ogdln3" path="res://stages/spawner.gd" id="6_spawner"]
+
+[sub_resource type="Environment" id="Environment_cbhkf"]
+background_mode = 1
+background_color = Color(0.3, 0.3, 0.7, 1)
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.2
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.025
+volumetric_fog_detail_spread = 6.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_2iyo4"]
+vertices = PackedVector3Array(-99.5, 1, -99.5, -99.5, 1, 99.5, 99.5, 1, 99.5, 99.5, 1, -99.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hx0cu"]
+size = Vector3(450, 1, 450)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n575q"]
+albedo_color = Color(0.2, 0.2, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wlg84"]
+size = Vector3(450, 1, 450)
+
+[node name="Course3" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.995821, 0.0356873, -0.0840688, 0.0500541, 0.55668, 0.829218, 0.0763921, -0.82996, 0.552567, 0, 10, 0)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cbhkf")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_2iyo4")
+
+[node name="Ground" type="StaticBody3D" parent="NavigationRegion3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Ground"]
+mesh = SubResource("BoxMesh_hx0cu")
+surface_material_override/0 = SubResource("StandardMaterial3D_n575q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Ground"]
+transform = Transform3D(0.989241, 0, 0, 0, 0.989241, 0, 0, 0, 0.989241, 0, 0, 0)
+shape = SubResource("BoxShape3D_wlg84")
+
+[node name="Player" parent="." instance=ExtResource("2_hx0cu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.42474, 57.0107)
+
+[node name="bmstu" parent="." instance=ExtResource("2_n575q")]
+transform = Transform3D(75, 0, 0, 0, 75, 0, 0, 0, 75, -1.52048, 11.5227, 38.1665)
+
+[node name="Fogwall" parent="." instance=ExtResource("3_n575q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.1006, 176.747)
+
+[node name="fence" parent="." instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 54.7894, 0.591772, 159.759)
+
+[node name="fence2" parent="." instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 41.1233, 0.591772, 159.759)
+
+[node name="fence3" parent="." instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 27.422, 0.591772, 159.759)
+
+[node name="fence4" parent="." instance=ExtResource("4_wlg84")]
+transform = Transform3D(0.229442, 0, 0, 0, 0.229442, 0, 0, 0, 0.229442, 13.7207, 0.591772, 159.759)
+
+[node name="GameManager" parent="." instance=ExtResource("5_game_manager")]
+required_kills = 20
+level_time = 5.0
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+max_enemies = 25

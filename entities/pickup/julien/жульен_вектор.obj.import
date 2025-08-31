@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cupqfjgbdnei8"
+path="res://.godot/imported/жульен_вектор.obj-0bb28c340f17c5f596e23a82e7c4c48b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/жульен_вектор.obj-0bb28c340f17c5f596e23a82e7c4c48b.mesh"]
+
+source_file="res://entities/pickup/julien/жульен_вектор.obj"
+dest_files=["res://.godot/imported/жульен_вектор.obj-0bb28c340f17c5f596e23a82e7c4c48b.mesh", "res://.godot/imported/жульен_вектор.obj-0bb28c340f17c5f596e23a82e7c4c48b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

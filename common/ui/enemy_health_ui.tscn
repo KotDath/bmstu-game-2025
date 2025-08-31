@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bew3lilhsaat8"]
+
+[ext_resource type="Script" uid="uid://cbqf5p26yg3vl" path="res://common/ui/enemy_health_ui.gd" id="1_8xvo8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xvo8"]
+bg_color = Color(0.939816, 0.41163, 0.336258, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfwh0"]
+bg_color = Color(0.289296, 0.635196, 0.861756, 1)
+
+[node name="EnemyHealthUi" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_8xvo8")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 23.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8xvo8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tfwh0")
+value = 100.0
+show_percentage = false

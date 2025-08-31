@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ndmsw747aq2k"
+path="res://.godot/imported/pencil_full.obj-7023e87184d243ce45834c1b572262af.mesh"
+
+[deps]
+
+files=["res://.godot/imported/pencil_full.obj-7023e87184d243ce45834c1b572262af.mesh"]
+
+source_file="res://entities/weapons/pencil/pencil_full.obj"
+dest_files=["res://.godot/imported/pencil_full.obj-7023e87184d243ce45834c1b572262af.mesh", "res://.godot/imported/pencil_full.obj-7023e87184d243ce45834c1b572262af.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
